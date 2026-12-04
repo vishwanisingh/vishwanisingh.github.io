@@ -1,606 +1,533 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vishwani Singh - Applied AI Scientist</title>
-<meta name="description" content="Vishwani Singh - Applied AI Scientist working on machine learning for physiological and movement signals in clinical populations. Movement foundation models, EEG biomarkers, digital health.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishwani Singh</title>
+<meta name="description" content="Vishwani Singh is an AI research engineer and technical &amp; research writer working across NeuroAI and Health &amp; Sensing: EEG decoding, representation transfer, and machine learning on wearable and XR motion data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vishwanisingh.github.io/">
+<meta property="og:title" content="Vishwani Singh">
+<meta property="og:description" content="AI Research Engineer, Technical &amp; Research Writer. Machine learning on human signal.">
+<meta property="og:image" content="https://vishwanisingh.github.io/images/profile.jpg">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
+<script>
+  /* Apply a saved light/dark choice before the page draws. */
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;display=swap">
 <style>
-  :root{
-    --bg:#0d1320;
-    --bg-soft:#111a2b;
-    --surface:#141e30;
-    --surface-2:#18243a;
-    --ink:#eaf0f8;
-    --muted:#93a1b6;
-    --faint:#5d6b80;
-    --line:#22304a;
-    --signal:#5fd0c5;   /* the trace */
-    --pulse:#f3a35c;    /* the biomarker accent */
-    --link:#8fb0ff;
-    --display:'Space Grotesk',sans-serif;
-    --body:'Inter',sans-serif;
-    --mono:'IBM Plex Mono',monospace;
-    --maxw:1080px;
+  /* ---------- Colors and fonts: change them here ---------- */
+  :root {
+    --paper: #fcfcfa;
+    --ink: #1b2128;
+    --muted: #59626c;
+    --rule: #e3e5e1;
+    --accent: #1c625c;
+    --wash: #e5efed;
+    --pulse: #c96a2b;
+    --shade: rgba(27, 33, 40, 0.16);
+    --serif: Lora, Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --measure: 56rem;
+    color-scheme: light;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--body);
-    line-height:1.6;
-    font-size:17px;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+  /* Dark colors appear twice: once for the system setting, once for the toggle. Keep them in sync. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #121518;
+      --ink: #e6e8e9;
+      --muted: #9ba4ad;
+      --rule: #272c31;
+      --accent: #7cc6be;
+      --wash: #18292a;
+      --pulse: #f3a35c;
+      --shade: rgba(255, 255, 255, 0.09);
+      color-scheme: dark;
+    }
   }
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--signal);color:var(--bg)}
-
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-
-  /* ---------- nav ---------- */
-  nav{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(10px);
-    background:rgba(13,19,32,.72);
-    border-bottom:1px solid var(--line);
+  :root[data-theme="dark"] {
+      --paper: #121518;
+      --ink: #e6e8e9;
+      --muted: #9ba4ad;
+      --rule: #272c31;
+      --accent: #7cc6be;
+      --wash: #18292a;
+      --pulse: #f3a35c;
+      --shade: rgba(255, 255, 255, 0.09);
+      color-scheme: dark;
   }
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;letter-spacing:.04em}
-  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 var(--signal);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,208,197,.5)}70%{box-shadow:0 0 0 7px rgba(95,208,197,0)}100%{box-shadow:0 0 0 0 rgba(95,208,197,0)}}
-  .nav-links{display:flex;gap:26px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-  .nav-links a{transition:color .2s}
-  .nav-links a:hover{color:var(--signal)}
-  .nav-toggle{display:none}
 
-  /* ---------- hero ---------- */
-  header{position:relative;padding:96px 0 64px;overflow:hidden}
-  .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--signal);box-shadow:0 0 0 4px rgba(95,208,197,.12),0 8px 28px rgba(0,0,0,.45);margin-bottom:26px;display:block}
-  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--signal);margin-bottom:22px}
-  h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,86px);line-height:.98;letter-spacing:-.02em}
-  .thesis{font-family:var(--display);font-weight:500;font-size:clamp(18px,3vw,26px);color:var(--ink);margin:26px 0 0;line-height:1.3}
-  .thesis .arrow{color:var(--pulse)}
-  .lede{max-width:640px;color:var(--muted);font-size:18px;margin-top:22px}
-  .lede strong{color:var(--ink);font-weight:600}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-  .btn{font-family:var(--mono);font-size:13px;letter-spacing:.03em;padding:12px 20px;border-radius:8px;border:1px solid var(--line);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
-  .btn.primary{background:var(--signal);color:#06231f;border-color:var(--signal);font-weight:600}
-  .btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .btn.ghost:hover{border-color:var(--signal);color:var(--signal)}
-
-  /* hero waveform signature */
-  .scope{position:relative;margin-top:56px;height:140px}
-  .scope svg{width:100%;height:100%;display:block;overflow:visible}
-  .grid-line{stroke:var(--line);stroke-width:1;opacity:.5}
-  .trace-bg{fill:none;stroke:var(--line);stroke-width:1.5;opacity:.55}
-  .trace-live{fill:none;stroke:var(--signal);stroke-width:2.2;filter:drop-shadow(0 0 6px rgba(95,208,197,.5))}
-  .playhead{fill:var(--pulse);filter:drop-shadow(0 0 8px rgba(243,163,92,.7))}
-  .scope-label{font-family:var(--mono);font-size:11px;fill:var(--faint);letter-spacing:.1em}
-
-  /* ---------- section frame ---------- */
-  section{padding:74px 0;position:relative}
-  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px}
-  .sec-num{font-family:var(--mono);font-size:13px;color:var(--pulse)}
-  .sec-title{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:-.01em}
-  .sec-divider{height:1px;background:var(--line);position:relative;margin:0 auto;max-width:var(--maxw)}
-  .sec-divider::after{content:"";position:absolute;left:0;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--pulse);opacity:.8}
-
-  /* ---------- through-line ---------- */
-  .through{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
-  .through p{color:var(--muted);font-size:18px;margin-bottom:18px}
-  .through p strong{color:var(--ink);font-weight:600}
-  .chain{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:24px}
-  .chain h4{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
-  .chain-step{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
-  .chain-step:last-child{border-bottom:none}
-  .chain-step .k{font-family:var(--mono);font-size:13px;color:var(--signal);min-width:118px}
-  .chain-step .v{font-size:14px;color:var(--ink)}
-
-  /* ---------- publications ---------- */
-  .pub{display:grid;grid-template-columns:118px 1fr;gap:22px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
-  .pub:last-child{border-bottom:1px solid var(--line)}
-  .pub-meta{font-family:var(--mono);font-size:12px;color:var(--faint)}
-  .pub-year{display:block;color:var(--ink);font-size:14px;margin-bottom:8px}
-  .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:3px 9px;border-radius:20px;border:1px solid var(--line)}
-  .tag.review{color:var(--pulse);border-color:rgba(243,163,92,.4)}
-  .tag.preprint{color:var(--signal);border-color:rgba(95,208,197,.4)}
-  .tag.prep{color:var(--muted)}
-  .tag.published{color:var(--link);border-color:rgba(143,176,255,.4)}
-  .pub-title{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.35;margin-bottom:6px}
-  .pub-venue{color:var(--muted);font-size:14px}
-  .pub-authors{color:var(--faint);font-size:13px;margin-top:8px;font-family:var(--mono)}
-  .pub-authors b{color:var(--signal);font-weight:500}
-  .pub-note{color:var(--muted);font-size:14px;margin-top:10px;border-left:2px solid var(--line);padding-left:12px}
-  .pub-link{font-family:var(--mono);font-size:12px;color:var(--signal);margin-top:10px;display:inline-block}
-  .pub-link:hover{text-decoration:underline}
-
-  /* ---------- projects ---------- */
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .card{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;transition:border-color .25s,transform .25s;display:flex;flex-direction:column}
-  .card:hover{border-color:var(--signal);transform:translateY(-3px)}
-  .thumb{height:170px;background:var(--bg-soft);border-bottom:1px solid var(--line);overflow:hidden;position:relative}
-  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-  .thumb.contain img{object-fit:contain;object-position:center;padding:10px;background:#fff}
-  .thumb.withheld{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#101a2c,#16223a)}
-  .thumb.withheld svg{width:100%;height:100%;position:absolute;inset:0;opacity:.38}
-  .thumb.withheld span{position:relative;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-align:center;padding:0 16px;text-shadow:0 1px 4px rgba(7,12,20,.85)}
-  .card-body{padding:26px;display:flex;flex-direction:column;flex-grow:1}
-  .card .ptag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
-  .card h3{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2;margin-bottom:12px}
-  .card p{color:var(--muted);font-size:15px;flex-grow:1}
-  .metric{margin-top:18px;display:flex;align-items:baseline;gap:10px}
-  .metric .big{font-family:var(--mono);font-weight:600;font-size:26px;color:var(--signal)}
-  .metric .lbl{font-family:var(--mono);font-size:12px;color:var(--faint)}
-  .card-foot{margin-top:18px;display:flex;gap:16px;font-family:var(--mono);font-size:12px}
-  .card-foot a{color:var(--muted);transition:color .2s}
-  .card-foot a:hover{color:var(--signal)}
-  .stack{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:14px}
-
-  /* ---------- experience ---------- */
-  .xp{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
-  .xp:last-child{border-bottom:1px solid var(--line)}
-  .xp-when{font-family:var(--mono);font-size:13px;color:var(--faint)}
-  .xp-org{font-family:var(--display);font-weight:600;font-size:20px}
-  .xp-role{color:var(--signal);font-family:var(--mono);font-size:13px;margin:4px 0 12px}
-  .xp ul{list-style:none}
-  .xp li{color:var(--muted);font-size:15px;padding-left:18px;position:relative;margin-bottom:7px}
-  .xp li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:1px;background:var(--pulse)}
-
-  /* ---------- skills ---------- */
-  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .skill-col h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pulse);margin-bottom:16px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:var(--bg-soft);transition:all .2s}
-  .chip:hover{color:var(--signal);border-color:var(--signal)}
-
-  /* ---------- contact ---------- */
-  .contact{text-align:center;padding:96px 0 40px}
-  .contact .eyebrow{justify-content:center}
-  .contact h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.05;margin-bottom:18px}
-  .contact p{color:var(--muted);max-width:540px;margin:0 auto 30px}
-  .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:12px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  /* ---------- responsive ---------- */
-  @media(max-width:760px){
-    body{font-size:16px}
-    .nav-links{display:none}
-    .through{grid-template-columns:1fr;gap:28px}
-    .grid2{grid-template-columns:1fr}
-    .skill-grid{grid-template-columns:1fr}
-    .pub{grid-template-columns:1fr;gap:10px}
-    .xp{grid-template-columns:1fr;gap:8px}
-    header{padding:64px 0 40px}
-    .scope{height:110px}
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; }
+  ::selection { background: var(--wash); }
+  img { max-width: 100%; }
+  .wrap { max-width: var(--measure); margin-inline: auto; padding-inline: 1.5rem; }
+  h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 600; color: var(--ink); }
+  h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-bottom: 1.25rem; }
+  h3, h4 { font-size: 1.125rem; line-height: 1.35; }
+  p { margin: 0; }
+  a {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   }
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    .brand .dot{animation:none}
-    html{scroll-behavior:auto}
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .nw { white-space: nowrap; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: 0.5rem 0.8rem; background: var(--paper); border: 1px solid var(--rule); }
+  .skip:focus { top: 0.75rem; }
+
+  /* ---------- Header ---------- */
+  .site-head { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1.5rem; padding-block: 0.85rem; }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 1.0625rem; color: var(--ink); text-decoration: none; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.05rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--ink); }
+  .theme-toggle { display: grid; place-items: center; width: 2rem; height: 2rem; margin: -0.35rem -0.45rem -0.35rem -0.2rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+  .theme-toggle:hover { color: var(--ink); background: var(--wash); }
+  .theme-toggle svg { width: 1.1rem; height: 1.1rem; }
+  .icon-sun { display: none; }
+  :root[data-theme="dark"] .icon-moon { display: none; }
+  :root[data-theme="dark"] .icon-sun { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .icon-sun { display: block; }
+  }
+
+  /* ---------- About ---------- */
+  .about { padding-top: 3rem; }
+  .hero { display: grid; grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "intro main" "profile main"; column-gap: 3rem; align-items: start; }
+  .intro { grid-area: intro; }
+  .hero-main { grid-area: main; }
+  .intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .intro h1 { margin-top: 1.25rem; font-size: 1.875rem; }
+  .avatar { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 8px; object-fit: cover; background: var(--wash); }
+  .role { margin-top: 0.4rem; }
+  .tagline { margin-top: 0.1rem; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 1.1rem; margin: 0.7rem 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+  .open-to .dot { display: inline-block; width: 0.45rem; height: 0.45rem; margin-right: 0.5rem; border-radius: 50%; background: var(--accent); vertical-align: 0.1em; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+
+  /* Signal trace */
+  .scope { margin-top: 2rem; }
+  .scope-tags { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; }
+  .scope-tags .live::before { content: ""; display: inline-block; width: 0.4rem; height: 0.4rem; margin-right: 0.4rem; border-radius: 50%; background: var(--pulse); vertical-align: 0.08em; }
+  .scope-svg { display: block; width: 100%; height: 5.5rem; margin-top: 0.3rem; overflow: visible; }
+  .scope-mid { stroke: var(--rule); stroke-width: 1; }
+  .scope-bg { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+  .scope-live { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .scope-head { fill: var(--pulse); }
+
+  .bio { margin-top: 0; }
+  .bio p + p { margin-top: 0.8rem; }
+  .profile { grid-area: profile; display: grid; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); text-align: left; color: var(--muted); font-size: 0.875rem; }
+  .profile h3 { font-size: 0.9375rem; color: var(--muted); }
+  .interests { margin: 0.4rem 0 0; padding-left: 1.1rem; list-style: disc; }
+  .interests li + li { margin-top: 0.15rem; }
+  .group { margin: 2.25rem 0 1rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--accent); }
+  h2 + .group { margin-top: 0; }
+  .card-tag { line-height: 1; }
+
+  /* ---------- Sections ---------- */
+  .block { padding-top: 3.25rem; }
+
+
+  /* Updates: a short scrolling list, with a soft shadow where more is hidden */
+  .scroller {
+    max-height: 15.5rem; overflow-y: auto; overscroll-behavior: contain; padding-right: 0.75rem;
+    scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+    background:
+      linear-gradient(var(--paper) 30%, transparent) top / 100% 2rem no-repeat local,
+      linear-gradient(transparent, var(--paper) 70%) bottom / 100% 2rem no-repeat local,
+      radial-gradient(farthest-side at 50% 0, var(--shade), transparent) top / 100% 0.7rem no-repeat scroll,
+      radial-gradient(farthest-side at 50% 100%, var(--shade), transparent) bottom / 100% 0.7rem no-repeat scroll;
+  }
+  .dated { margin: 0; padding: 0; list-style: none; }
+  .dated li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+  .dated li + li { margin-top: 0.5rem; }
+  .dated time, .dated .yrs { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dated.small { font-size: 0.9375rem; }
+  .dated.small b { font-weight: 600; }
+
+  /* Entries: work and publications */
+  .entry + .entry { margin-top: 1.75rem; }
+  .entry > * + * { margin-top: 0.3rem; }
+  .org { color: var(--muted); }
+  .venue { color: var(--muted); }
+  .status { display: inline-block; margin-right: 0.5rem; padding: 0 0.45rem; border-radius: 3px; background: var(--wash); color: var(--accent); font-size: 0.8125rem; font-weight: 600; line-height: 1.6; }
+  .plinks { font-size: 0.9375rem; }
+  .plinks a + a { margin-left: 1rem; }
+  .skills { color: var(--muted); font-size: 0.9375rem; }
+  .entry .skills, .card .skills { margin-top: 0.6rem; }
+  .skills span { color: var(--ink); font-weight: 600; }
+  .skills .nw { color: inherit; font-weight: inherit; }
+
+  /* Work: two columns of cards, figure on top */
+  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+  .card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+  .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: #fff; border-bottom: 1px solid var(--rule); }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 0.5rem; }
+  :root[data-theme="dark"] .thumb { filter: brightness(0.9); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thumb { filter: brightness(0.9); } }
+  .card-body { padding: 1rem 1.1rem 1.2rem; font-size: 1rem; }
+  .card-body > * + * { margin-top: 0.3rem; }
+  .card h3 { font-size: 1.0625rem; }
+
+  /* ---------- Footer ---------- */
+  .site-foot { margin-top: 4.5rem; border-top: 1px solid var(--rule); }
+  .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding-block: 1.25rem 2.5rem; color: var(--muted); font-size: 0.9375rem; }
+  .site-foot a { color: var(--muted); text-decoration: none; }
+  .site-foot a:hover { color: var(--ink); }
+
+  /* ---------- Narrow screens: photo column stacks above the intro ---------- */
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "intro" "main" "profile"; row-gap: 2rem; }
+    .profile { margin-top: 0; }
+    .avatar { width: 220px; }
+  }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 640px) {
+    .site-head { position: static; }
+    .site-head .wrap { padding-block: 0.75rem; }
+    .about { padding-top: 2rem; }
+    h1 { font-size: 2rem; }
+    .block { padding-top: 2.75rem; }
+    .dated li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .dated li + li { margin-top: 0.75rem; }
+    .scroller { max-height: 18rem; }
+    .work-grid, .profile { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
-<script>
-  // Try common extensions for each thumbnail, then hide the panel if none load.
-  function imgFallback(img){
-    var exts=['png','jpg','jpeg','webp','PNG','JPG','JPEG'];
-    var base=img.getAttribute('data-base');
-    var i=parseInt(img.getAttribute('data-i')||'0',10)+1;
-    if(base && i<exts.length){ img.setAttribute('data-i',String(i)); img.src=base+'.'+exts[i]; return; }
-    if(img.parentNode){ img.parentNode.style.display='none'; }
-  }
-</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="dot"></span>VISHWANI&nbsp;SINGH</a>
-    <div class="nav-links">
-      <a href="#through">Approach</a>
-      <a href="#research">Research</a>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header id="top">
+<header class="site-head">
   <div class="wrap">
-    <img class="avatar" src="images/profile-pic.png" alt="Vishwani Singh" onerror="this.style.display='none'">
-    <div class="eyebrow">Applied AI Science · Health &amp; Sensing</div>
-    <h1>Machine learning<br>on human signal.</h1>
-    <p class="thesis">Signal in <span class="arrow">→</span> interpretable biomarker out</p>
-    <p class="lede">I build ML for physiological and movement data in <strong>clinical populations</strong> - the regulated, messy, real-world kind. At Mass General's OASIIS Lab I ran the first benchmark of <strong>movement foundation models</strong> on patient motion, and found that healthy-population pretraining doesn't transfer the way the field assumes.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#research">View research</a>
-      <a class="btn ghost" href="Singh_Vishwani_Resume.pdf">Download CV</a>
-    </div>
-
-    <div class="scope" aria-hidden="true">
-      <svg id="scopeSvg" viewBox="0 0 1000 140" preserveAspectRatio="none">
-        <line class="grid-line" x1="0" y1="70" x2="1000" y2="70"></line>
-        <path id="traceBg" class="trace-bg"></path>
-        <path id="traceLive" class="trace-live"></path>
-        <circle id="head" class="playhead" r="4" cx="0" cy="70"></circle>
-        <text class="scope-label" x="4" y="16">EEG · IMU</text>
-        <text class="scope-label" x="930" y="16">LIVE</text>
-      </svg>
-    </div>
+    <a class="brand" href="#top">Vishwani Singh</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="#publications">Research</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="Singh_Vishwani_Resume.pdf">CV</a></li>
+        <li>
+          <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<div class="sec-divider"></div>
+<main id="main" class="wrap">
 
-<!-- THROUGH-LINE -->
-<section id="through">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">The through-line</h2></div>
-    <div class="through">
-      <div>
-        <p>The question is always the same: <strong>where in a physiological signal (both spatially and temporally) is the quantifiable pattern that reveals a clinical state?</strong> The modality changes; the instinct doesn't.</p>
-        <p>I studied it first in the brain, modeling functional-connectivity networks from resting-state EEG to track how a clinical intervention reshaped the depressed brain. Now I study it in movement, building pipelines that turn XR-captured motion and 6-DoF IMU streams into digital biomarkers of musculoskeletal pathology.</p>
-        <p>Running through both: <strong>does a representation learned on one population transfer to another?</strong> Healthy to patient, subject to subject, session to session. It's the question my thesis asks of EEG and my benchmark work asks of movement, and the reason I build the baselines that reveal when an apparent signal is really something else.</p>
-        <p>I'm an engineer as much as a researcher. Two years shipping production backend systems means I bring discipline to research code: clean, reusable, and built so the clinicians and scientists around me can stand on it.</p>
-      </div>
-      <div class="chain">
-        <h4>From raw signal to decision</h4>
-        <div class="chain-step"><span class="k">Acquire</span><span class="v">EEG · IMU · XR motion</span></div>
-        <div class="chain-step"><span class="k">Represent</span><span class="v">SSL · transfer · graph features</span></div>
-        <div class="chain-step"><span class="k">Control</span><span class="v">demographic &amp; random-init baselines</span></div>
-        <div class="chain-step"><span class="k">Interpret</span><span class="v">channel · state · feature attribution</span></div>
-        <div class="chain-step"><span class="k">Translate</span><span class="v">clinician-ready biomarker</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="sec-divider"></div>
-
-<!-- RESEARCH -->
-<section id="research">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Research &amp; publications</h2></div>
-
-    <div class="pub">
-      <div class="pub-meta"><span class="pub-year">2026</span><span class="tag prep">In Preparation</span></div>
-      <div>
-        <div class="pub-title">Evaluating and Adapting Movement Foundation Models for Pathology Sensitivity and Task Invariance</div>
-        <div class="pub-venue">In preparation · first author</div>
-        <div class="pub-authors"><b>V. Singh</b> et al.</div>
-        <div class="pub-note">The first benchmark of movement foundation models on an IRB-governed clinical cohort. Healthy-population pretraining turns out to be task-dependent rather than a general prior.</div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-meta"><span class="pub-year">2026</span><span class="tag review">Under Review</span></div>
-      <div>
-        <div class="pub-title">Biomechanical Phenotyping and Classification of Shoulder Pathology with Hidden Markov Modeling and Extended Reality</div>
-        <div class="pub-venue">IEEE Journal of Biomedical and Health Informatics · first author</div>
-        <div class="pub-authors"><b>V. Singh</b> et al.</div>
-        <div class="pub-note">A generative alternative to black-box classification: latent states that read as movement phases, and that surface compensation a class label hides.</div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-meta"><span class="pub-year">2026</span><span class="tag review">Under Review</span></div>
-      <div>
-        <div class="pub-title">Wearable Inertial Sensors and Machine Learning for Clinical Assessment of Human Movement: A Systematic Review of Health-Based Applications</div>
-        <div class="pub-venue">Journal of NeuroEngineering and Rehabilitation · second author</div>
-        <div class="pub-authors">N. Miner, <b>V. Singh</b>, K. Pickrell, K. Gill, I. Freeman, M. Chiu, R. Lohre, A. Sathyanarayana, C. Harteveld, C. M. Bono</div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-meta"><span class="pub-year">2026</span><span class="tag review">Minor Revision</span></div>
-      <div>
-        <div class="pub-title">Standardized Extended Reality Task Delivery and Kinematic Classification of Shoulder Pathology: Proof-of-Concept Study</div>
-        <div class="pub-venue">JMIR XR and Spatial Computing · first author</div>
-        <div class="pub-authors"><b>V. Singh</b>, N. Miner, C. Myers, M. Chiu, C. Harteveld, R. Lohre, C. M. Bono, A. Sathyanarayana</div>
-        <div class="pub-note">A study that disproved its own hypothesis. Reference baselines showed a logistic regression on age alone matched every deep model — so we said so, and made the confound the finding.</div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-meta"><span class="pub-year">2024</span><span class="tag preprint">Technical Report</span></div>
-      <div>
-        <div class="pub-title">Evaluating tDCS Intervention Effectiveness via Functional Connectivity Networks on Resting-State EEG in Major Depressive Disorder</div>
-        <div class="pub-venue">Technical report · first author · clinical collaboration with AIIMS Delhi</div>
-        <div class="pub-authors"><b>V. Singh</b>, R. Verma, S. Shriyam, T. K. Gandhi</div>
-        <a class="pub-link" href="https://arxiv.org/abs/2411.06359" target="_blank" rel="noopener">arXiv:2411.06359 →</a>
-      </div>
-    </div>
-
-    <p style="margin-top:26px;color:var(--faint);font-family:var(--mono);font-size:13px">Thesis in progress — <span style="color:var(--muted)">Do EEG representations transfer? A systematic benchmark across sessions, subjects, tasks, paradigms, and modalities (HBN-EEG).</span></p>
-  </div>
-</section>
-
-<div class="sec-divider"></div>
-
-<!-- WORK -->
-<section id="work">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Selected work</h2></div>
-    <div class="grid2">
-
-      <div class="card">
-        <div class="thumb"><img src="images/fm.png" data-base="images/fm" data-i="0" alt="Movement foundation-model benchmark figure" loading="lazy" onerror="imgFallback(this)"></div>
-        <div class="card-body">
-          <div class="ptag">Foundation models · Benchmarking</div>
-          <h3>Movement Foundation-Model Benchmark</h3>
-          <p>Leakage-aware harness evaluating four pretrained models — SSL-Wearables, UniMTS, MOMENT, ImageBind — across three clinical tasks, four fine-tuning regimes, and three sensor placements, against randomly initialized and demographics-only control arms. Pretraining helped pathology detection everywhere and hurt task recognition in most configurations.</p>
-          <div class="metric"><span class="big">0.91</span><span class="lbl">subject-level ROC-AUC · vs 0.80 age-only baseline</span></div>
-          <div class="stack">Self-supervised learning · transfer · clinical IMU · Slurm</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="thumb"><img src="images/jmir.png" data-base="images/jmir" data-i="0" alt="Shoulder pathology classification figure" loading="lazy" onerror="imgFallback(this)"></div>
-        <div class="card-body">
-          <div class="ptag">Clinical ML</div>
-          <h3>Shoulder Pathology Classification from XR Motion</h3>
-          <p>72 deep-learning configurations (1D-CNN, LSTM/GRU, Transformer) on 18-channel 6-DoF sequences under nested leakage-safe LOSO-CV. The reference baselines I built overturned the result: age alone matched every deep model, attribution isolated a height-dependent channel, and error rate tracked participant age.</p>
-          <div class="metric"><span class="big">ρ = 0.46</span><span class="lbl">control misclassification vs age · p = .042</span></div>
-          <div class="stack">PyTorch · integrated gradients · ablation · Holm correction</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="thumb"><img src="images/hmm.png" data-base="images/hmm" data-i="0" alt="HMM biomechanical phenotyping figure" loading="lazy" onerror="imgFallback(this)"></div>
-        <div class="card-body">
-          <div class="ptag">Probabilistic models · Interpretability</div>
-          <h3>Generative Phenotyping with Hidden Markov Models</h3>
-          <p>Class-conditional Gaussian HMMs scoring held-out subjects by likelihood ratio, with latent states that decode into real movement phases rather than arbitrary clusters — surfacing task-dependent compensation a class label hides.</p>
-          <div class="metric"><span class="big">2.7–3.7×</span><span class="lbl">state-boundary alignment to annotated events, above chance</span></div>
-          <div class="stack">Gaussian HMM · Viterbi · permutation importance · FDR</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="thumb"><img src="images/eeg.png" data-base="images/eeg" data-i="0" alt="Subject-invariant EEG decoding figure" loading="lazy" onerror="imgFallback(this)"></div>
-        <div class="card-body">
-          <div class="ptag">EEG · Representation learning</div>
-          <h3>Subject-Invariant EEG Decoding</h3>
-          <p>Cross-subject reaction-time decoding for the NeurIPS 2025 EEG Challenge with no per-subject calibration. Combined spatial-convolution filters, multi-temporal kernels, and a Mixture-of-Experts head with custom load-balancing losses.</p>
-          <div class="metric"><span class="big">0.3609</span><span class="lbl">RMSE · vs 0.3914 baseline</span></div>
-          <div class="stack">PyTorch · Mixture-of-Experts · BCI</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="thumb"><img src="images/xai.png" data-base="images/xai" data-i="0" alt="XAI Healthcare dashboard" loading="lazy" onerror="imgFallback(this)"></div>
-        <div class="card-body">
-          <div class="ptag">Human-centered AI · RAG</div>
-          <h3>XAI Dashboard for Clinical XR</h3>
-          <p>Explainable decision-support dashboard for orthopedic and rehab clinicians, grounded in user research. A three-stage framework — Glance, Scan, Investigate — paired with a Gemini-powered RAG assistant tuned to clinical guidelines.</p>
-          <div class="card-foot"><a href="https://github.com/AkhilKas/XAI-Healthcare" target="_blank" rel="noopener">↗ GitHub</a></div>
-          <div class="stack">React · Python · RAG · LLMs</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="thumb"><img src="images/soccer.png" data-base="images/soccer" data-i="0" alt="Transformer action-spotting figure" loading="lazy" onerror="imgFallback(this)"></div>
-        <div class="card-body">
-          <div class="ptag">Transformers · Video</div>
-          <h3>Transformer Soccer Action Spotting</h3>
-          <p>Temporal action-spotting pipeline on SoccerNet v2 (471 matches, 716+ hrs) with positional encoding and 8-head attention pooling over pre-extracted ResNet embeddings — modular and scalable for downstream captioning.</p>
-          <div class="metric"><span class="big">34.7%</span><span class="lbl">val mAP · ~2× AVG-pool baseline</span></div>
-          <div class="card-foot"><a href="https://github.com/vishwanisingh/SoccerNetCaption" target="_blank" rel="noopener">↗ GitHub</a></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="thumb"><img src="images/rrs.png" data-base="images/rrs" data-i="0" alt="Royal Rumble multi-agent simulation" loading="lazy" onerror="imgFallback(this)"></div>
-        <div class="card-body">
-          <div class="ptag">Reinforcement learning</div>
-          <h3>Multi-Agent Royal Rumble Simulation</h3>
-          <p>Custom non-stationary multi-agent environment combining PPO with evolutionary learning, using simulated annealing for initiator selection and genetic algorithms to evolve weaker agents, surfacing emergent mixed strategies over 10,000+ episodes.</p>
-          <div class="metric"><span class="big">+133%</span><span class="lbl">avg fitness via GA evolution</span></div>
-          <div class="card-foot"><a href="https://github.com/vishwanisingh/royal-rumble-simulation" target="_blank" rel="noopener">↗ GitHub</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="sec-divider"></div>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Experience</h2></div>
-
-    <div class="xp">
-      <div class="xp-when">Jan 2026 — Sep 2026</div>
-      <div>
-        <div class="xp-org">Massachusetts General Hospital</div>
-        <div class="xp-role">Applied AI Scientist, Co-op · OASIIS Lab</div>
-        <ul>
-          <li>Led technical direction for an injury-inclusive movement foundation model, translating between XR task designers, orthopaedic surgeons, and ML engineers to turn clinical assessment needs into model and benchmark specifications.</li>
-          <li>Designed and led the first benchmark of movement foundation models (MOMENT, UniMTS, ImageBind, SSL-Wearables) on an IRB-governed clinical cohort, across pathology detection, task recognition, and healthy-to-patient transfer.</li>
-          <li>Found healthy-population pretraining to be task-dependent: it improved pathology detection for every backbone but degraded task recognition for most, where handcrafted features won outright.</li>
-          <li>Built the evaluation harness end to end — multi-GPU CUDA training on MGH's Slurm enclave, 5-seed replication, leakage-safe subject-level splits, and sensor-agnostic interfaces so a new site's dataset enters as a single adapter.</li>
+  <!-- ==================== About ==================== -->
+  <section class="about" aria-label="About">
+    <div class="hero">
+      <div class="intro">
+        <img class="avatar" src="images/profile.jpg" width="512" height="640" alt="Portrait of Vishwani Singh">
+        <h1>Vishwani Singh</h1>
+        <p class="role">AI Research Engineer</p>
+        <p class="tagline">Machine learning on human signal</p>
+        <ul class="links">
+          <li><a href="mailto:vishwanisingh@gmail.com">Email</a></li>
+          <li><a href="https://scholar.google.com/citations?user=_SEtWwcAAAAJ&amp;hl=en">Scholar</a></li>
+          <li><a href="https://github.com/vishwanisingh">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/vishwanisingh">LinkedIn</a></li>
         </ul>
       </div>
-    </div>
+      <div class="hero-main">
+        <h2>About me</h2>
+        <div class="bio">
+          <p>I’m an AI research engineer finishing my MS in Artificial Intelligence at Northeastern University, where I work in Prof. Aarti Sathyanarayana’s <a href="https://www.thesathlab.com/">SATH Lab</a>. My research sits across NeuroAI and health sensing, primarily around representation learning, transfer learning and generalization under distribution shift. I work on EEG decoding, self-supervised pretraining and EEG foundation models, and my thesis benchmarks cross-subject, cross-session and cross-task transfer on the HBN dataset. </p>
+          <p>Since March 2025 I’ve also worked with Mass General’s <a href="https://research.massgeneralbrigham.org/en/institutes-centers/orthopedics-department-research/oasiis-lab">OASIIS Lab</a>, where I led the first benchmark of movement foundation models on patient motion, testing whether healthy-population pretraining holds up on patients. Previously, I was a Senior Research Fellow in the <a href="https://www.linkedin.com/company/neurocomputing-lab/about/">Neurocomputing Lab</a> at IIT Delhi with Prof. Tapan K. Gandhi, studying how tDCS changes resting-state EEG connectivity in depression, in collaboration with AIIMS Delhi. Before research, I spent two years as a machine learning engineer at GeeksforGeeks, building ML-driven search, ranking and recommendation systems.</p>
+          <p>I also write about brain and body signals on <a href="https://substack.com/@vishwanisingh">Substack</a>.</p>
+          <p class="open-to"><span class="dot" aria-hidden="true"></span>Open to full-time AI research engineer and ML engineer roles in neurotech, digital health or wearables, where teams are putting models on real human signal data and into real product use.</p>
+        </div>
 
-    <div class="xp">
-      <div class="xp-when">Mar 2025 — Dec 2025</div>
-      <div>
-        <div class="xp-org">Massachusetts General Hospital × Northeastern University</div>
-        <div class="xp-role">Graduate Research Assistant · OASIIS Lab × NEU SATH Lab</div>
-        <ul>
-          <li>Built the modeling and evaluation layers of a framework for XR-based kinematic assessment of shoulder pathology, running 72 deep-learning configurations under nested leakage-safe LOSO cross-validation.</li>
-          <li>Established the demographic, task-duration, and classical-ML baselines that reframed the study's conclusion as an age confound rather than a pathology signal.</li>
-          <li>Built a class-conditional HMM pipeline for generative phenotyping, with state posteriors validated against patient-reported outcome scores rather than labels alone.</li>
-          <li>Co-authored a systematic review of wearable inertial sensing and machine learning for clinical movement assessment.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="xp">
-      <div class="xp-when">Sep 2025 — Dec 2025</div>
-      <div>
-        <div class="xp-org">Northeastern University</div>
-        <div class="xp-role">Teaching Assistant · CS 5800 Algorithms</div>
-        <ul>
-          <li>Supported instruction, grading, office hours, and exams for a graduate algorithms course.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="xp">
-      <div class="xp-when">Sep 2023 — Aug 2024</div>
-      <div>
-        <div class="xp-org">Indian Institute of Technology Delhi, IN</div>
-        <div class="xp-role">Senior Research Fellow · Dept. of Electrical Engineering</div>
-        <ul>
-          <li>Built a graph-theoretic resting-state EEG functional-connectivity pipeline quantifying the effects of 20 HD-tDCS sessions across theta, alpha, and beta bands in an IRB-approved MDD cohort, in clinical collaboration with the Dept. of Psychiatry, AIIMS Delhi.</li>
-          <li>Contributed an adaptive network binarization method validated against edge-matched random-graph nulls and 1000 permutations, removing the arbitrary-threshold dependence common to graph-EEG studies; identified beta-band small-worldness and DLPFC hubness as candidate response biomarkers.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="xp">
-      <div class="xp-when">Sep 2021 — Aug 2023</div>
-      <div>
-        <div class="xp-org">GeeksforGeeks, IN</div>
-        <div class="xp-role">Machine Learning Engineer → Senior MLE</div>
-        <ul>
-          <li>Built and optimized scalable backend infrastructure for ML-driven search, ranking, and content discovery under high traffic, serving ~1M assets (0.46M posts, 10.5K course posts, 40K media files).</li>
-          <li>Trained and deployed BERT-based query-routing classifiers across 10+ academic domains, cutting human escalations 35% at 50K+ queries/month.</li>
-          <li>Built an embedding-based code-retrieval system and a Neo4j graph recommender matching code errors via AST analysis, adopted by 100K+ users with a 25% higher first-attempt solution rate.</li>
-          <li>Led the Elasticsearch / AWS OpenSearch rollout for retrieval, improving post-search speed ~200%; designed read/write database routing with RDS read replicas to balance load and cut costs.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="sec-divider"></div>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Toolkit</h2></div>
-    <div class="skill-grid">
-      <div class="skill-col">
-        <h4>ML &amp; AI</h4>
-        <div class="chips">
-          <span class="chip">Deep Learning</span><span class="chip">Self-Supervised Learning</span><span class="chip">Representation Learning</span><span class="chip">Transfer Learning</span><span class="chip">Foundation Models</span><span class="chip">Transformers</span><span class="chip">Mixture-of-Experts</span><span class="chip">LSTM / GRU</span><span class="chip">CNN</span><span class="chip">HMM</span><span class="chip">Graph Theory</span><span class="chip">RAG / LLMs</span><span class="chip">Time-Series</span><span class="chip">Signal Processing</span>
+        <!-- Signal trace, drawn by the script at the bottom of this file -->
+        <div class="scope" aria-hidden="true">
+          <div class="scope-tags"><span class="live">LIVE</span></div>
+          <svg class="scope-svg" focusable="false"><line class="scope-mid" x1="0" y1="0" x2="0" y2="0"/><path class="scope-bg"/><path class="scope-live"/><circle class="scope-head" r="3.5" cx="-10" cy="-10"/></svg>
         </div>
       </div>
-      <div class="skill-col">
-        <h4>Engineering</h4>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">PyTorch / CUDA</span><span class="chip">Multi-GPU training</span><span class="chip">SQL</span><span class="chip">Django / DRF</span><span class="chip">React.js</span><span class="chip">REST APIs</span><span class="chip">HPC / Slurm</span><span class="chip">Docker</span><span class="chip">Git / Actions</span><span class="chip">AWS (S3, OpenSearch, EC2)</span><span class="chip">Redis</span><span class="chip">Neo4j</span><span class="chip">Hugging Face</span><span class="chip">Weights &amp; Biases</span>
-        </div>
-      </div>
-      <div class="skill-col">
-        <h4>Evaluation &amp; Clinical</h4>
-        <div class="chips">
-          <span class="chip">Leakage-Aware Evaluation</span><span class="chip">LOSO Cross-Validation</span><span class="chip">Reference Baselines</span><span class="chip">Confound Analysis</span><span class="chip">Ablation Studies</span><span class="chip">Permutation Testing</span><span class="chip">Feature Attribution</span><span class="chip">Digital Biomarker Discovery</span><span class="chip">IRB Data Workflows</span><span class="chip">Clinical / Translational AI</span><span class="chip">EEG / IMU</span>
+      <div class="profile">
+        <div>
+          <h3>Research interests</h3>
+          <ul class="interests">
+            <li>Neural decoding and brain–computer interfaces</li>
+            <li>SSL for neural time series</li>
+            <li>EEG and biosignal foundation models</li>
+            <li>Cross-subject transfer and domain generalization</li>
+            <li>Leakage-aware benchmarking and evaluation</li>
+          </ul>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="sec-divider"></div>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="wrap reveal">
-    <div class="eyebrow">Open to full-time roles</div>
-    <h2>Let's put models on<br>real human signal.</h2>
-    <p>I'm looking for Applied AI Scientist / ML Engineer roles in digital health, wearables, neurotech, and digital biomarkers — where teams are putting models on real human signal data and into real clinical or product use.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:vishwanisingh@gmail.com">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/vishwanisingh" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/vishwanisingh" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="https://stackexchange.com/users/15632654/vishwani-singh?tab=accounts" target="_blank" rel="noopener">Stack Exchange</a>
-      <a class="btn ghost" href="https://scholar.google.com/citations?user=_SEtWwcAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-      <a class="btn ghost" href="https://orcid.org/0009-0009-1940-7656" target="_blank" rel="noopener">ORCID</a>
+  <!-- ==================== Updates ==================== -->
+  <section class="block" id="updates">
+    <h2 id="updates-title">Updates</h2>
+    <div class="scroller" tabindex="0" role="region" aria-labelledby="updates-title">
+      <!-- COPY THIS: duplicate one <li>, paste it at the top of the list (newest first), and edit it. -->
+      <ol class="dated">
+        <li><time datetime="2026-12">Dec 2026</time><span>Our paper on XR task delivery and deep-learning classification of shoulder pathology was accepted at <i>JMIR XR and Spatial Computing</i>. <a href="https://preprints.jmir.org/preprint/pdf/102073?version=accepted">Read the paper</a></span></li>
+        <li><time datetime="2026-11">Nov 2026</time><span>Presented a poster on benchmarking foundation models for movement analysis in clinical orthopaedic populations at the MGH Orthopedic Research Retreat 2026.</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span>Interviewed by Northeastern's press team about our work at the OASIIS Lab.</span></li><!-- TODO: link the press release -->
+        <li><time datetime="2026-01">Jan 2026</time><span>Joined the <a href="https://research.massgeneralbrigham.org/en/institutes-centers/orthopedics-department-research/oasiis-lab">OASIIS Lab</a> at Massachusetts General Hospital.</span></li>
+        <li><time datetime="2025-03">Mar 2025</time><span>Joined the <a href="https://www.thesathlab.com/">SATH Lab</a> at Northeastern University.</span></li>
+        <li><time datetime="2024-11">Nov 2024</time><span>Posted our tDCS paper with AIIMS Delhi on <a href="https://arxiv.org/abs/2411.06359">arXiv</a>: evaluating intervention effectiveness in major depressive disorder through resting-state EEG connectivity.</span></li>
+        <li><time datetime="2023-09">Sep 2023</time><span>Joined the <a href="https://www.linkedin.com/company/neurocomputing-lab/about/">Neurocomputing Lab</a> at IIT Delhi as a Senior Research Fellow in NeuroAI.</span></li>
+        <li><time datetime="2023-04">Apr 2023</time><span>Promoted to Senior Machine Learning Engineer at GeeksforGeeks.</span></li>
+        <li><time datetime="2021-09">Sep 2021</time><span>Joined GeeksforGeeks as a Machine Learning Engineer.</span></li>
+      </ol>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px">
+  <!-- ==================== Education ==================== -->
+  <section class="block" id="education">
+    <h2>Education</h2>
+    <ol class="dated small">
+      <li><span class="yrs">2025–2026</span><span><b>MS, Artificial Intelligence</b>, Northeastern University, Boston, MA</span></li>
+      <li><span class="yrs">2017–2021</span><span><b>B.Tech, Information Technology</b>, Institute of Engineering and Technology, Lucknow, India</span></li>
+    </ol>
+  </section>
+
+  <!-- ==================== Research and presentations ==================== -->
+  <section class="block" id="publications">
+    <h2>Publications and presentations</h2>
+    <!-- COPY THIS: duplicate one <article>, paste it under the right area, and edit it. Wrap your name in <b>. -->
+    <h3 class="group">NeuroAI</h3>
+    <article class="entry">
+      <h4>Do EEG Representations Transfer? Inter-Subject Variability and Task Transferability of EEG Models on the Healthy Brain Network</h4>
+      <p><b>V. Singh</b></p>
+      <p class="venue"><span class="status">Under review</span><i>AAAI NeuroAI 2.0 Workshop</i>, 2026</p>
+      <p class="plinks"><a href="https://github.com/vishwanisingh/EEG_InterSubjectVariability">Code</a></p>
+    </article>
+    <article class="entry">
+      <h4>Evaluating tDCS Intervention Effectiveness via Functional Connectivity Network on Resting-State EEG Data in Major Depressive Disorder</h4>
+      <p><b>V. Singh</b>, R. Verma, S. Shriyam, T. K. Gandhi</p>
+      <p class="venue"><span class="status">Research presentation</span>2024</p>
+      <p class="plinks"><a href="https://arxiv.org/abs/2411.06359">arXiv</a></p>
+    </article>
+    <h3 class="group">Health &amp; Sensing</h3>
+    <article class="entry">
+      <h4>Standardized Extended Reality Task Delivery and Deep Learning Kinematic Classification of Shoulder Pathology: Proof-of-Concept Study</h4>
+      <p><b>V. Singh</b>, N. Miner, C. Myers, M. Chiu, C. Harteveld, R. Lohre, C. M. Bono, A. Sathyanarayana</p>
+      <p class="venue"><span class="status">Accepted</span><i>JMIR XR and Spatial Computing</i>, 2026</p>
+      <p class="plinks"><a href="https://preprints.jmir.org/preprint/pdf/102073?version=accepted">PDF</a></p>
+    </article>
+    <article class="entry">
+      <h4>State-Based Analysis of Shoulder Pathology from Extended-Reality Kinematics Using Class-Conditional Hidden Markov Models</h4>
+      <p><b>V. Singh</b> et al.</p>
+      <p class="venue"><span class="status">Under review</span><i>IEEE Transactions on Neural Systems and Rehabilitation Engineering</i>, 2026</p>
+    </article>
+    <article class="entry">
+      <h4>Wearable Inertial Sensors and Machine Learning for Clinical Assessment of Human Movement: A Systematic Review of Health-Based Applications</h4>
+      <p>N. Miner, <b>V. Singh</b>, K. Pickrell, K. Gill, I. Freeman, M. Chiu, R. Lohre, A. Sathyanarayana, C. Harteveld, C. M. Bono</p>
+      <p class="venue"><span class="status">Under review</span><i>Journal of NeuroEngineering and Rehabilitation</i>, 2026</p>
+    </article>
+    <article class="entry">
+      <h4>Benchmarking Foundation Models for Movement Analysis in Clinical Orthopaedic Populations</h4>
+      <p><b>V. Singh</b> et al.</p>
+      <p class="venue"><span class="status">Research presentation</span><i>MGH Orthopedic Research Retreat</i>, 2026</p>
+    </article>
+  </section>
+
+  <!-- ==================== Selected projects ==================== -->
+  <section class="block" id="work">
+    <h2>Selected projects</h2>
+    <!-- COPY THIS: duplicate one <article class="card">, put its figure in images/work/, and edit the text and skills. -->
+    <div class="work-grid">
+    <article class="card">
+      <div class="thumb"><img src="images/work/fm.webp" width="1200" height="715" loading="lazy" decoding="async" alt="Movement foundation-model benchmark figure"></div>
+      <div class="card-body">
+        <p class="card-tag"><span class="status">Health &amp; Sensing</span></p>
+        <h3>Movement Foundation-Model Benchmark</h3>
+        <p class="org"><a href="https://research.massgeneralbrigham.org/en/institutes-centers/orthopedics-department-research/oasiis-lab">OASIIS Lab</a>, Massachusetts General Hospital</p>
+        <p>The first benchmark of movement foundation models (MOMENT, UniMTS, ImageBind, SSL-Wearables) on an IRB-governed clinical cohort of 40 patients and 20 controls. Pretraining lifted injury detection in every configuration (0.91 subject-level ROC-AUC vs 0.80 for age alone) but hurt 6-class task recognition in 4 of 6. <a href="https://github.com/vishwanisingh/imufm">Code</a></p>
+        <p class="skills"><span>Skills:</span> Motion foundation models, linear probing, fine-tuning and few-shot transfer, leakage-aware subject-level splits, IMU and 6-DoF data, PyTorch</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="images/work/eeg.webp" width="1200" height="491" loading="lazy" decoding="async" alt="Subject-invariant EEG decoding figure"></div>
+      <div class="card-body">
+        <p class="card-tag"><span class="status">NeuroAI</span></p>
+        <h3>Subject-Invariant EEG Decoding</h3>
+        <p class="org">NeurIPS 2025 EEG Challenge</p>
+        <p>Predicts reaction time from 128-channel EEG with no per-subject calibration, combining spatial filters, multi-temporal convolutions and a mixture-of-experts head with custom load-balancing losses. RMSE 0.3609 against the 0.3914 EEGSimpleConv baseline.</p>
+        <p class="skills"><span>Skills:</span> PyTorch, EEG decoding, spatial filters, multi-temporal convolutions, mixture of experts, cross-subject transfer</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="images/work/agents.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Diagram of the literature-review agent benchmark"></div>
+      <div class="card-body">
+        <p class="card-tag"><span class="status">AI agents</span></p>
+        <h3>Benchmarking LLM Literature-Review Agents</h3>
+        <p class="org">Course project, CS 6983 AI Agents and Human Control</p>
+        <p>Built the clinical test case for an agent benchmark with simulated users and an LLM judge: a 276-paper corpus with 25 gold trials and 10 retraction and preprint traps. A Claude-based agent reached 0.90 recall, yet justified omitting a trial it had never seen in 4 of 5 runs and left a retracted trial unflagged in 2 of 5. <a href="https://github.com/BhanuHarshaY/researcher">Code</a></p>
+        <p class="skills"><span>Skills:</span> LLM agents, Claude API, tool use, LLM-as-a-judge, simulated users, human-in-the-loop evaluation, Docker, Python</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="images/work/xai.webp" width="1200" height="627" loading="lazy" decoding="async" alt="XAI Healthcare dashboard"></div>
+      <div class="card-body">
+        <p class="card-tag"><span class="status">Health &amp; Sensing</span></p>
+        <h3>Human-Centered AI Dashboard for Clinical XR</h3>
+        <p class="org">Course project, CS 5170 AI for Human-Computer Interaction</p>
+        <p>Led user research with Mass General clinicians (12 surveys, 4 interviews, 5.5 hours of contextual observation), then built a Gemini-grounded RAG assistant and a three-stage XAI framework (Glance, Scan, Investigate) for clinician decision support. <a href="https://github.com/AkhilKas/XAI-Healthcare">Code</a></p>
+        <p class="skills"><span>Skills:</span> User research, RAG, Gemini, explainable AI, React, Python</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="images/work/soccer.webp" width="724" height="329" loading="lazy" decoding="async" alt="Transformer action-spotting pipeline"></div>
+      <div class="card-body">
+        <p class="card-tag"><span class="status">Computer vision</span></p>
+        <h3>Transformer Soccer Action Spotting</h3>
+        <p>Temporal action spotting on SoccerNet v2 (471 matches, 716+ hours) with positional encoding and 8-head attention pooling over ResNet embeddings, reaching 34.7% validation mAP, nearly twice the average-pooling baseline. <a href="https://github.com/vishwanisingh/SoccerNetCaption">Code</a></p>
+        <p class="skills"><span>Skills:</span> Transformers, attention pooling, positional encoding, temporal action spotting, video understanding</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="images/work/rrs.webp" width="1200" height="568" loading="lazy" decoding="async" alt="Royal Rumble multi-agent simulation"></div>
+      <div class="card-body">
+        <p class="card-tag"><span class="status">Reinforcement learning</span></p>
+        <h3>Multi-Agent Royal Rumble Simulation</h3>
+        <p>A non-stationary multi-agent environment combining PPO with evolutionary learning: simulated annealing picks initiators and genetic algorithms evolve weaker agents. Average fitness rose 133% over 10,000+ episodes. <a href="https://github.com/vishwanisingh/royal-rumble-simulation">Code</a></p>
+        <p class="skills"><span>Skills:</span> Reinforcement learning, PPO, multi-agent systems, genetic algorithms, simulated annealing, Pygame</p>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <!-- ==================== Writing and open source ==================== -->
+  <section class="block" id="writing">
+    <h2>Writing and Open Source</h2>
+    <p>My technical writing on brain and body signals lives on <a href="https://substack.com/@vishwanisingh">Substack</a>, a habit that started in college when I created content for our undergraduate student media body. I’m also contributing my 13 thesis tasks to Meta FAIR’s open-source <a href="https://github.com/facebookresearch/neuroai">NeuroAI suite</a>.</p>
+    <!-- POSTS: to list a post, fill in its date, title and one-line summary, then remove these comment markers. Copy one <li> per post, newest first.
+    <ol class="dated" style="margin-top: 1.25rem">
+      <li><time datetime="2027-01">Jan 2027</time><span><a href="https://substack.com/home/post/p-226972003">Post title</a>. One sentence on what it covers.</span></li>
+    </ol>
+    -->
+  </section>
+
+  <!-- ==================== Contact ==================== -->
+  <section class="block" id="contact">
+    <h2>Contact</h2>
+    <p>I’m based in San Francisco. Email is the best way to reach me: <a href="mailto:vishwanisingh@gmail.com">vishwanisingh@gmail.com</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
     <span>© 2026 Vishwani Singh</span>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
 <script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---- generate a physiological-looking signal path ----
-  var W = 1000, H = 140, mid = 70, N = 240;
-  function buildPath(seed){
-    var d = "", x, y;
-    for(var i=0;i<=N;i++){
-      x = (i/N)*W;
-      var t = i/N*Math.PI*2;
-      y = mid
-        + Math.sin(t*3 + seed)*16
-        + Math.sin(t*11 + seed*2)*7
-        + Math.sin(t*23 + seed)*3.2;
-      var ph = (i + seed*40) % 60;
-      if(ph < 3) y -= 22*Math.exp(-Math.pow(ph-1,2));
-      y += (Math.sin(i*12.9898+seed)*43758.5453 % 1)*2.4 - 1.2;
-      d += (i===0?"M":"L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+  /* Light/dark toggle. Follows the system setting until the visitor picks one. */
+  (function () {
+    var root = document.documentElement;
+    var button = document.querySelector('.theme-toggle');
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    function isDark() {
+      var choice = root.dataset.theme;
+      return choice ? choice === 'dark' : media.matches;
     }
-    return d;
-  }
+    function sync() {
+      var dark = isDark();
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+    button.addEventListener('click', function () {
+      root.dataset.theme = isDark() ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      sync();
+    });
+    if (media.addEventListener) media.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+<script>
+  /* Signal trace under the name: a looping EEG/IMU-style waveform. Pauses off screen and when reduced motion is on. */
+  (function () {
+    var svg = document.querySelector('.scope-svg');
+    if (!svg) return;
+    var mid = svg.querySelector('.scope-mid'), bg = svg.querySelector('.scope-bg');
+    var live = svg.querySelector('.scope-live'), head = svg.querySelector('.scope-head');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var N = 240, DUR = 4200, total = 0, raf = 0, t0 = null, elapsed = 0;
 
-  var bg = document.getElementById('traceBg');
-  var live = document.getElementById('traceLive');
-  var head = document.getElementById('head');
-  var d = buildPath(1.0);
-  bg.setAttribute('d', d);
-  live.setAttribute('d', d);
-
-  var total = live.getTotalLength();
-  live.style.strokeDasharray = total;
-
-  if(reduce){
-    live.style.strokeDashoffset = 0;
-    head.style.display = 'none';
-  } else {
-    var start = null, dur = 4200;
-    function frame(ts){
-      if(!start) start = ts;
-      var p = ((ts - start) % dur) / dur;
+    function trace(W, H) {
+      var m = H / 2, k = H / 115, d = '';
+      for (var i = 0; i <= N; i++) {
+        var t = i / N * Math.PI * 2;
+        var y = m + k * (Math.sin(t * 3 + 1) * 16 + Math.sin(t * 11 + 2) * 7 + Math.sin(t * 23 + 1) * 3.2);
+        var ph = (i + 40) % 60;
+        if (ph < 3) y -= k * 22 * Math.exp(-Math.pow(ph - 1, 2));
+        y += k * (((Math.sin(i * 12.9898 + 1) * 43758.5453) % 1) * 2.4 - 1.2);
+        d += (i ? 'L' : 'M') + (i / N * W).toFixed(1) + ' ' + y.toFixed(1) + ' ';
+      }
+      return d;
+    }
+    function layout() {
+      var W = svg.clientWidth, H = svg.clientHeight;
+      if (!W || !H) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      mid.setAttribute('x2', W); mid.setAttribute('y1', H / 2); mid.setAttribute('y2', H / 2);
+      var d = trace(W, H);
+      bg.setAttribute('d', d); live.setAttribute('d', d);
+      total = live.getTotalLength();
+      live.style.strokeDasharray = total;
+      live.style.strokeDashoffset = reduce ? 0 : total;
+      if (reduce) head.style.display = 'none';
+    }
+    function frame(ts) {
+      if (t0 === null) t0 = ts - elapsed;
+      elapsed = ts - t0;
+      var p = (elapsed % DUR) / DUR;
       live.style.strokeDashoffset = total * (1 - p);
       var pt = live.getPointAtLength(total * p);
-      head.setAttribute('cx', pt.x);
-      head.setAttribute('cy', pt.y);
-      requestAnimationFrame(frame);
+      head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y);
+      raf = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
-  }
+    function play() { if (!raf && !reduce) { t0 = null; raf = requestAnimationFrame(frame); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
-  // ---- scroll reveal ----
-  if(!reduce && 'IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-    }, {threshold:0.12});
-    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-})();
+    layout();
+    play();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { entries[0].isIntersecting ? play() : stop(); }).observe(svg);
+    }
+    var timer;
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(layout, 150); });
+  })();
 </script>
 </body>
 </html>
